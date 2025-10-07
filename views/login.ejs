@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #5c6ac4, #00d1b2);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  
+    form {
+      background-color: white;
+      padding: 50px 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 420px;
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+  
+    h2 {
+      color: #000;
+      font-size: 30px;
+      font-weight: 700;
+      text-align: center;
+    
+      margin-bottom: 35px;
+      margin-top: 5px;
+    }
+  
+    label {
+      display: block;
+
+      margin-bottom: 6px;
+      font-weight: 480;
+      color: #333;
+    }
+  
+    input {
+      width: 100%;
+      font-weight: 400;
+      padding: 10px;
+      margin-bottom: 25px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+  
+    input:focus {
+      border-color: #5c6ac4;
+      outline: none;
+    }
+    .error-box {
+    background-color: #ffe6e6;
+    border: 1px solid #ff4d4d;
+    color: #cc0000;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .error-icon::before {
+    /* content: ""; */
+    font-size: 18px;
+  }
+
+  
+    button {
+      width: 100%; /* ✅ Increased width */
+      padding: 14px;
+      background-color: #5c6ac4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 30px;
+    }
+  
+    button:hover {
+      background-color: #4a57b2;
+    }
+  
+    p {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+  
+    a {
+      color: #5c6ac4;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+  </style>
+</head>
+<body>
+  <form action="/login" method="POST">
+    <h2>Login</h2>
+
+    <% if (error) { %>
+        <div class="error-box">
+          <span class="error-icon"></span>
+          <span><%= error %></span>
+        </div>
+      <% } %>
+
+    <label for="username">Username:</label>
+    <input type="text" name="username" required>
+
+    <label for="password">Password:</label>
+    <input type="password" name="password" required>
+
+    <button type="submit">Login</button>
+    <p style="text-align:center; margin-top:20px; font-size:14px;">
+        Don't have an account?
+        <a href="/new" style="color:#5c6ac4; font-weight:bold; text-decoration:none;">
+          Register
+        </a>
+      </p>
+  </form>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Registration</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #5c6ac4, #00d1b2);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  
+    form {
+      background-color: white;
+      padding: 50px 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 420px;
+      min-height: 520px; /* ✅ Increased height for spacing */
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+  
+    h2 {
+      color: #000;
+      font-size: 30px;
+      font-weight: 700; /* ✅ Bolder than rest of form */
+      text-align: center;
+      margin-bottom: 35px;
+      margin-top: 5px;
+    }
+  
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 480;
+      color: #333;
+    }
+  
+    input {
+      width: 100%;
+      font-weight: 400;
+      padding: 10px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+  
+    input:focus {
+      border-color: #5c6ac4;
+      outline: none;
+    }
+  
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #5c6ac4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+  
+    button:hover {
+      background-color: #4a57b2;
+    }
+  
+    p {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+  
+    a {
+      color: #5c6ac4;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+   
+
+   <!-- <h2 style="text-align:center;">Create Account</h2>  -->
+   <form action="/new" method="POST">
+    
+   <h2 style="text-align:center;">Create Account</h2> 
+    <% if (success) { %>
+        <div style="background-color:#e6ffe6; border:1px solid #33cc33; color:#248f24; padding:10px; border-radius:6px; margin-bottom:15px; text-align:center; font-weight:bold;">
+          <%= success %>
+        </div>
+      <% } %>
+      
+      <% if (error) { %>
+        <div style="background-color:#ffe6e6; border:1px solid #ff4d4d; color:#cc0000; padding:10px; border-radius:6px; margin-bottom:15px; text-align:center; font-weight:bold;">
+           <%= error %>
+        </div>
+      <% } %>
+   
+    <label for="firstname">First Name:</label>
+    <input type="text" name="firstname" id="firstname" required>
+
+    <label for="lastname">Last Name:</label>
+    <input type="text" name="lastname" id="lastname" required>
+
+    <label for="dob">Date of Birth:</label>
+    <input type="date" name="dob" id="dob" required>
+
+    <label for="username">Username:</label>
+    <input type="text" name="username" id="username" required>
+
+    <label for="password">Password:</label>
+    <input type="password" name="password" id="password" required>
+
+    <button type="submit">Register</button>
+    <p style="text-align:center; margin-top:20px;">
+        Already registered?
+        <a href="/login" style="color:#5c6ac4; font-weight:bold; text-decoration:none;">
+          Login here
+        </a>
+      </p>
+  </form>
+ 
+  
+
+</body>
+</html>
